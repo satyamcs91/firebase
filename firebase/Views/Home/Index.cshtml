@@ -13,37 +13,9 @@
 
 <script>
 
-    // Parse the JSON string into a JavaScript object
   
 
     // Your web app's Firebase configuration
-    var firebaseConfig = {
-        apiKey: serviceAccount.api_key,
-        authDomain: serviceAccount.auth_domain,
-        projectId: serviceAccount.project_id,
-        storageBucket: serviceAccount.storage_bucket,
-        messagingSenderId: serviceAccount.messaging_sender_id,
-        appId: serviceAccount.app_id
-    };
-
-    // Initialize Firebase
-    firebase.initializeApp(firebaseConfig);
-
-    // Get a reference to the database
-    var database = firebase.database();
-
-    // Send data to a specific location (e.g., "logs" node)
-    var logsRef = database.ref("logs");
-
-    // Create an object with your data
-    var logData = {
-        rfidTag: "RFID123",
-        time: new Date().toISOString()
-    };
-
-    // Push the data to the "logs" location
-    logsRef.push(logData);
-
-
+   
 
 </script>
