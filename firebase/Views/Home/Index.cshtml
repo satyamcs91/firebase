@@ -13,9 +13,49 @@
 
 <script>
 
-  
+    // Parse the JSON string into a JavaScript object
+    var serviceAccount = {
+        "type": "service_account",
+        "project_id": "vehiclemanagementsystem-451d7",
+        "private_key_id": "798d7ee8af4845a19a3d96b78f18af3dfe5ac6bf",
+        "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCXf/1HpuL24/RM\nuXFCiLTR5Yt0b8fsYqr8l7iqTh3gsrEty/1aArRRcGEcT/rn/BPilckLL5gWpsL/\nQP0vA/zWrMDFfizWJX+KoBOdt6w1qu+nDsdoJ+aasEr3bIEaixTqssUgbeTnbFFR\n1u1aMR7POYKJrp3Pe2XJYNJOaP+r9g0hcs+cxYEOxgSsClY7K3zh9U6MmAjQSKK0\naNfWF/tnpBDTJcydRwYEsC/jWPf2yTufPZQUlCDw0PqWrobQ7Bzrf1ugxI7/13kV\n2VPCPNSis32VxYIwSfFo+p9UG9X7eEGAdr7ISekV1Q+ZWT43/7V2sr9xFpAb/tio\nAe8JiuQdAgMBAAECggEAKaphlhsnwI7g2VkG9S1zzWY7/EHh0fkw3Vc8ylnBjdKX\nN+kqPF8SCHPHwWmdr798GIzpRdJJGbGzX1AYUZ3fI4tPWQFig2K8uPtdabrh+cCR\nOHiwDs0qdtCVTYbh2tL1ZbbU0B5pHdyEYOWjUXLA7mz6obMMY8ukKsYeEMJ/zmLo\nqS+gcFyaBn+3by0nQt9Vj3zQSXq9Hy0JoMV4DXemsVYMOMAAIs3P/+RUutwcxDPS\nGUZ4JmENQE7KWfMzS3ANsX9a3lUIWZuNAdYu57z2XHTFxf+dInJgHnwx6iOeMjlf\nnRf5aj6rao0iOez8TWrO/mPquw4WAWZz+/jUocwcYQKBgQDQg7jAPEugBUBj/4Lv\nxK3w7P+GzmUZyVLmGpvMuN7ZQHOJW6g0SJkRSFl1UP4kYZ5xUonOqpMwUKBvS6/s\nGxGp5gJ/bD+HlAHJboqHjc8pHkSxRgbsKRa5n56yI7x284MvemMpMa9eKRYTfyge\nPvmrcIRifXOjZY0MuxQ00iEmwwKBgQC6AFmukUOIIy1BeIlapTX0vK5tF+u1u3s8\ndiKXoM5+LST5Vl2KM4efxp4FPFPmjcXqCueQgk149T0BVxLec3KxREBZVy1UBk+g\ndviojkB5RjwWz5x0I2Lnjd8Lqhnw2CBzFRS95OQXk6e8tlNaAGwDTZxWYEBlRwcG\naJloe1nbnwKBgFUCju0Y6AAqg/EA+AIG3p+OEDOGrCNSOBEGIiTZ7kkGhNQoYTBH\ntNgd9hLlXWe5wN4Ut4hhdLbK+E3HvsZ01sO8uaH3oQMGbaARCDtxrlbmNz1K/oGD\n0vcEw69+8FRSvVY7AHiIACZUe+KhAdsq86FYszBwUxf3zAS3tOpADTH/AoGAQxzj\nPyC9DD8dEjWK4gEgsdju2wA5lY47TjqWCr4EI/ToFWt7PuWO9zC0TdFRuKvJEMS0\nfyj1CUL7qyMe9NMVPC8TROk2us24J38mA7OoQdn8zoJEwocOJdzD8TKEP6nMM5oU\nrNwNDRDDAk2LT7s9Pgff9C6wrZpuR3qwd8miR6MCgYBok82bu8QqZEz/bfrSpIem\ngCLWF4UuUGieEVqsam63jekuWiqSXqhsfQmePpIdOWRBdJw97NQiVLLSDHa5W2bu\n7KMtftxmrJWNGVExzrBTT6NWIetcejnCDug+QudcCz3v8x9ztNft84T+/z1kUfVA\nu7piSxMCsm6VNBr+9gq/MQ==\n-----END PRIVATE KEY-----\n",
+        "client_email": "firebase-adminsdk-qwyk6@vehiclemanagementsystem-451d7.iam.gserviceaccount.com",
+        "client_id": "110609484009971500975",
+        "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+        "token_uri": "https://oauth2.googleapis.com/token",
+        "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+        "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-qwyk6%40vehiclemanagementsystem-451d7.iam.gserviceaccount.com",
+        "universe_domain": "googleapis.com"
+    };
 
     // Your web app's Firebase configuration
-   
+    var firebaseConfig = {
+        apiKey: serviceAccount.api_key,
+        authDomain: serviceAccount.auth_domain,
+        projectId: serviceAccount.project_id,
+        storageBucket: serviceAccount.storage_bucket,
+        messagingSenderId: serviceAccount.messaging_sender_id,
+        appId: serviceAccount.app_id
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // Get a reference to the database
+    var database = firebase.database();
+
+    // Send data to a specific location (e.g., "logs" node)
+    var logsRef = database.ref("logs");
+
+    // Create an object with your data
+    var logData = {
+        rfidTag: "RFID123",
+        time: new Date().toISOString()
+    };
+
+    // Push the data to the "logs" location
+    logsRef.push(logData);
+
+
 
 </script>
